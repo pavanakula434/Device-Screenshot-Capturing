@@ -5,13 +5,11 @@ import os
 DEVICE = "emulator-5554"
 ADB = "adb"
 
-# Screenshot destination on your computer
-SAVE_FOLDER = "Screenshots"
-os.makedirs(SAVE_FOLDER, exist_ok=True)
+# Computer destination path
+LOCAL_PATH = r"C:\Users\DELL\GitProj\youtube_screen.png"
 
-SCREENSHOT_NAME = "youtube_screenshot.png"
-LOCAL_PATH = os.path.join(SAVE_FOLDER, SCREENSHOT_NAME)
-DEVICE_PATH = "/sdcard/Download/youtube_screenshot.png"
+# Android device screenshot path
+DEVICE_PATH = "/sdcard/Download/youtube_screen.png"
 
 
 def run_adb(command):
@@ -23,7 +21,7 @@ def run_adb(command):
 
 
 try:
-    # Step 1: Check device connection
+    # 1. Check device connection
     print("\n1. Checking emulator connection...")
 
     result = run_adb(["get-state"])
@@ -33,7 +31,7 @@ try:
 
     print("Emulator connected successfully!")
 
-    # Step 2: Open YouTube
+    # 2. Open YouTube
     print("\n2. Opening YouTube...")
 
     result = run_adb([
@@ -44,16 +42,16 @@ try:
     ])
 
     if result.returncode != 0:
-        raise Exception("Unable to launch YouTube!")
+        raise Exception("Unable to open YouTube!")
 
     print("YouTube opened successfully!")
 
-    # Step 3: Wait for YouTube to load
+    # 3. Wait for YouTube
     print("\n3. Waiting for YouTube to load...")
     time.sleep(15)
 
-    # Step 4: Take screenshot
-    print("\n4. Capturing screenshot...")
+    # 4. Capture screenshot
+    print("\n4. Taking screenshot...")
 
     result = run_adb([
         "shell", "screencap", "-p", DEVICE_PATH
@@ -62,9 +60,9 @@ try:
     if result.returncode != 0:
         raise Exception("Screenshot capture failed!")
 
-    print("Screenshot captured!")
+    print("Screenshot captured successfully!")
 
-    # Step 5: Pull screenshot to computer
+    # 5. Pull screenshot to computer
     print("\n5. Pulling screenshot to computer...")
 
     result = run_adb([
@@ -74,18 +72,22 @@ try:
     if result.returncode != 0:
         raise Exception("Screenshot pull failed!")
 
-    print("Screenshot saved successfully!")
-    print("Location:", os.path.abspath(LOCAL_PATH))
+    print("Screenshot saved at:", LOCAL_PATH)
 
-finally:
-    # Step 6: Return to Android home screen
-    print("\n6. Returning to Android home screen...")
+    # 6. Return to home screen
+    print("\n6. Returning to home screen...")
 
     result = run_adb([
         "shell", "input", "keyevent", "3"
     ])
 
     if result.returncode == 0:
-        print("Emulator returned to home screen!")
+        print("Returned to Android home screen!")
 
-    print("\nAutomation completed!")
+    print("\nAutomation completed successfully!")
+
+except Exception as e:
+    print("ERROR:", e)
+
+finally:
+    pass
